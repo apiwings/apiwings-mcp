@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.apiwings/apiwings",
+  "title": "APIWings",
+  "description": "Publish and schedule posts on Instagram, TikTok, LinkedIn, YouTube, X and more from AI agents.",
+  "websiteUrl": "https://apiwings.com/docs/mcp",
+  "version": "0.2.2",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apiwings.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@apiwings/mcp",
+      "version": "0.2.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIWINGS_API_KEY",
+          "description": "API key from the APIWings dashboard (aw_test_ posts nothing, aw_live_ publishes)",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "APIWINGS_BASE_URL",
+          "description": "API address (default https://api.apiwings.com)",
+          "isRequired": false,
+          "format": "string",
+          "default": "https://api.apiwings.com"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/apiwings/apiwings-mcp",
+    "source": "github"
+  }
+}

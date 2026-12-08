@@ -1,0 +1,62 @@
+{
+  "name": "@apiwings/mcp",
+  "version": "0.2.2",
+  "description": "MCP server for APIWings: connect accounts, upload media, publish and read posts",
+  "mcpName": "com.apiwings/apiwings",
+  "keywords": [
+    "apiwings",
+    "mcp",
+    "model context protocol",
+    "claude",
+    "cursor",
+    "ai agents",
+    "social media"
+  ],
+  "license": "MIT",
+  "author": "LV Tech Labs, S.L.U. (APIWings) <support@apiwings.com>",
+  "homepage": "https://apiwings.com/docs",
+  "bugs": {
+    "url": "https://github.com/apiwings/apiwings-mcp/issues",
+    "email": "support@apiwings.com"
+  },
+  "type": "module",
+  "bin": {
+    "apiwings-mcp": "dist/index.js"
+  },
+  "main": "dist/tools.js",
+  "types": "dist/tools.d.ts",
+  "files": [
+    "dist/**/*.js",
+    "dist/**/*.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit",
+    "test": "vitest run",
+    "bundle:mcpb": "npm run build && esbuild dist/index.js --bundle --platform=node --format=esm --target=node18 --outfile=mcpb/server/index.mjs --banner:js=\"import { createRequire } from 'module'; const require = createRequire(import.meta.url);\" && mcpb pack mcpb apiwings.mcpb"
+  },
+  "dependencies": {
+    "@apiwings/sdk": "^0.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "esbuild": "0.24.2",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@types/node": "^22.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apiwings/apiwings-mcp.git"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "manifest_version": "0.3",
+  "name": "apiwings",
+  "display_name": "APIWings",
+  "version": "0.2.2",
+  "description": "Publish to Instagram, Facebook, Threads, LinkedIn, TikTok, YouTube, Bluesky, X and Pinterest from Claude.",
+  "long_description": "Connect your APIWings account and let Claude list your profiles and connected accounts, check a post against each network's rules, publish it now or schedule it, and follow its status. With a test key (aw_test_) everything is validated and publishing is simulated, so nothing reaches the networks.",
+  "author": {
+    "name": "APIWings (LV Tech Labs, S.L.U.)",
+    "email": "support@apiwings.com",
+    "url": "https://apiwings.com"
+  },
+  "homepage": "https://apiwings.com",
+  "documentation": "https://apiwings.com/docs/mcp",
+  "support": "https://apiwings.com/docs/mcp",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs"
+      ],
+      "env": {
+        "APIWINGS_API_KEY": "${user_config.api_key}",
+        "APIWINGS_BASE_URL": "${user_config.api_url}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "list_profiles",
+      "description": "List your profiles (one per end customer)"
+    },
+    {
+      "name": "create_profile",
+      "description": "Create a profile"
+    },
+    {
+      "name": "connect",
+      "description": "Get a link to connect a social account"
+    },
+    {
+      "name": "list_accounts",
+      "description": "List the connected accounts of a profile"
+    },
+    {
+      "name": "publish_options",
+      "description": "What a network requires you to show before posting"
+    },
+    {
+      "name": "upload_media",
+      "description": "Upload a local file and get its media id"
+    },
+    {
+      "name": "validate_post",
+      "description": "Check a post without publishing anything"
+    },
+    {
+      "name": "create_post",
+      "description": "Publish now or schedule"
+    },
+    {
+      "name": "get_post",
+      "description": "Status, URL, visibility and error per network"
+    },
+    {
+      "name": "list_posts",
+      "description": "Recent posts"
+    },
+    {
+      "name": "cancel_post",
+      "description": "Cancel a scheduled post that has not started"
+    }
+  ],
+  "keywords": [
+    "social media",
+    "publishing",
+    "instagram",
+    "tiktok",
+    "linkedin",
+    "youtube",
+    "bluesky",
+    "x",
+    "pinterest"
+  ],
+  "license": "MIT",
+  "privacy_policies": [
+    "https://apiwings.com/privacy"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "Create it in the APIWings dashboard under API keys. A test key (aw_test_) posts nothing.",
+      "required": true,
+      "sensitive": true
+    },
+    "api_url": {
+      "type": "string",
+      "title": "API address",
+      "description": "Leave it as it is unless APIWings tells you otherwise.",
+      "required": false,
+      "default": "https://api.apiwings.com"
+    }
+  }
+}
