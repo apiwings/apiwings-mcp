@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { z } from "zod";
@@ -98,7 +99,7 @@ export function buildTools(aw: ApiWings, fetchFn: typeof fetch = fetch) {
         ...postSchema,
         idempotency_key: z.string().min(1).optional().describe("Reuse the same key to retry safely; generated if omitted"),
       },
-      run: (a) => aw.posts.create({ ...a, idempotency_key: a.idempotency_key ?? crypto.randomUUID() } as never),
+      run: (a) => aw.posts.create({ ...a, idempotency_key: a.idempotency_key ?? randomUUID() } as never),
     }),
     tool({
       name: "validate_post",
